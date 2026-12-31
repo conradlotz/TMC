@@ -1,0 +1,101 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/player",
+      "destination": "/api/handler?__route=/api/player"
+    },
+    {
+      "source": "/api/batting",
+      "destination": "/api/handler?__route=/api/batting"
+    },
+    {
+      "source": "/api/bowling",
+      "destination": "/api/handler?__route=/api/bowling"
+    },
+    {
+      "source": "/api/type",
+      "destination": "/api/handler?__route=/api/type"
+    },
+    {
+      "source": "/api/players/type/:format",
+      "destination": "/api/handler?__route=/api/players/type/:format"
+    },
+    {
+      "source": "/api/player/:id",
+      "destination": "/api/handler?__route=/api/player/:id"
+    },
+    {
+      "source": "/api/players/:id",
+      "destination": "/api/handler?__route=/api/players/:id"
+    },
+    {
+      "source": "/api/batting/:id",
+      "destination": "/api/handler?__route=/api/batting/:id"
+    },
+    {
+      "source": "/api/bowling/:id",
+      "destination": "/api/handler?__route=/api/bowling/:id"
+    },
+    {
+      "source": "/api/type/:id",
+      "destination": "/api/handler?__route=/api/type/:id"
+    },
+    {
+      "source": "/etl",
+      "destination": "/api/handler?__route=/etl"
+    },
+    {
+      "source": "/etl/:path*",
+      "destination": "/api/handler?__route=/etl/:path*"
+    },
+    {
+      "source": "/players/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compare",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "portfolio-demo": false
+    }
+  }
+}
